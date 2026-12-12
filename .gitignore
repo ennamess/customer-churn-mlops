@@ -6,3 +6,4 @@ mlartifacts/
 mlruns/
 __pycache__/
 *.keras
+.venv/
