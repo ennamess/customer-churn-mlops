@@ -1,0 +1,33 @@
+{
+  "RandomForest": {
+    "trial": 10,
+    "accuracy": 0.7559129612109745,
+    "precision": 0.5278450363196125,
+    "recall": 0.7758007117437722,
+    "f1": 0.6282420749279539,
+    "roc_auc": 0.8346433943574127,
+    "params": {
+      "n_estimators": 270,
+      "max_depth": 10,
+      "min_samples_split": 17,
+      "min_samples_leaf": 4,
+      "max_features": "sqrt",
+      "class_weight": "balanced"
+    }
+  },
+  "LogisticRegression": {
+    "trial": 15,
+    "accuracy": 0.7464522232734153,
+    "precision": 0.5153664302600472,
+    "recall": 0.7758007117437722,
+    "f1": 0.6193181818181818,
+    "roc_auc": 0.8289063359870859,
+    "params": {
+      "C": 0.22455944458846558,
+      "solver": "liblinear",
+      "class_weight": "balanced",
+      "penalty": "l2",
+      "max_iter": 1000
+    }
+  }
+}

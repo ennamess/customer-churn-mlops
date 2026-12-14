@@ -64,7 +64,8 @@ def build_preprocessor(X):
     ).set_output(transform="pandas")
 
 
-def get_data(path=CSV_PATH):
+def get_splits(path=CSV_PATH):
+    """Découpage train/validation/test des données nettoyées, avant encodage."""
     df = clean(load_data(path))
     X, y = df.drop(columns=TARGET), df[TARGET]
 
@@ -74,6 +75,11 @@ def get_data(path=CSV_PATH):
     X_train, X_val, y_train, y_val = train_test_split(
         X_tmp, y_tmp, test_size=VAL_SIZE / (1 - TEST_SIZE), stratify=y_tmp, random_state=RANDOM_STATE
     )
+    return X_train, X_val, X_test, y_train, y_val, y_test
+
+
+def get_data(path=CSV_PATH):
+    X_train, X_val, X_test, y_train, y_val, y_test = get_splits(path)
 
     pre = build_preprocessor(X_train)
     X_train = pre.fit_transform(X_train)
